@@ -121,27 +121,87 @@ The disk was divided into two main Linux partitions, along with an EFI boot part
 - Linux username: `nasadmin`
 - Network access: Local network
 
-## NAS Configuration Steps 
+## NAS Configuration Steps
 
-sudo apt update && sudo apt upgrade - # To update packages & upgrade all the packages
-sudo apt install samba - # Install samba
+### 1. Update System Packages
 
-sudo groupadd nasusers - # To create a the nas users group to add users to this group
-sudo usermod -aG nasusers <user> - # Adding user to the nasusers group 
+```bash
+sudo apt update && sudo apt upgrade -y
+```
+Update package lists and upgrade all installed packages.
 
-sudo mkdir -p /srv/nas/{public,private,media,backups,projects} - # Create a recursive directory structure at the path /srv/nas
+### 2. Install Samba
 
-sudo chown -R root:nasusers /srv/nas - # Giving owner permission for root user & nasusers group
-sudo chmod -R 2775 /srv/nas - # Giving minimum permissions for the nas directory 
+```bash
+sudo apt install samba -y
+```
+Install Samba for network file sharing.
 
-sudo nano /etc/samba/smb.conf - # Configure samba 
-#Add [NAS] and [NAS-PUBLIC] to the bottom of the script
-#[NAS] and [NAS-PUBLIC] is available inside config folder of this repo
+### 3. Create NAS User Group
 
-sudo smbpasswd -a <user> - # To set samba password
-sudo smbpasswd -e <user> - # To enable samba 
+```bash
+sudo groupadd nasusers
+```
+Create a Linux group named `nasusers` to manage NAS access.
 
-sudo systemctl restart smbd - # To restart the service after configuration
+```bash
+sudo usermod -aG nasusers &lt;user&gt;
+```
+Add the specified Linux user to the `nasusers` group.
+
+### 4. Create NAS Directory Structure
+
+```bash
+sudo mkdir -p /srv/nas/{public,private,media,backups,projects}
+```
+Create the NAS root directory and its subdirectories.
+
+### 5. Configure Ownership and Permissions
+
+```bash
+sudo chown -R root:nasusers /srv/nas
+```
+Set `root` as the owner and `nasusers` as the group owner of the NAS directory and its contents.
+
+```bash
+sudo chmod -R 2775 /srv/nas
+```
+Grant read, write, and execute permissions to the owner and group, and read and execute permissions to others. The setgid bit ensures new files and directories inherit the parent directory's group.
+
+### 6. Configure Samba
+
+```bash
+sudo nano /etc/samba/smb.conf
+```
+Open the Samba configuration file for editing.
+
+Add the `[NAS]` and `[NAS-PUBLIC]` share configurations at the bottom of the file.
+
+Refer to the configuration files available in the repository's `config` folder.
+
+### 7. Configure Samba User Authentication
+
+```bash
+sudo smbpasswd -a &lt;user&gt;
+```
+Create a Samba password for the specified Linux user.
+
+```bash
+sudo smbpasswd -e &lt;user&gt;
+```
+Enable the specified Samba user account.
+
+### 8. Restart Samba Service
+
+```bash
+sudo testparm
+```
+Validate the Samba configuration for syntax errors.
+
+```bash
+sudo systemctl restart smbd
+```
+Restart the Samba service to apply the configuration changes.
 
 ## Administration
 
