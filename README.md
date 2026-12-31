@@ -203,6 +203,16 @@ sudo systemctl restart smbd
 ```
 Restart the Samba service to apply the configuration changes.
 
+## Screenshots (NAS)
+
+<img width="1366" height="768" alt="Screenshot_2026-12-31_18-00-17" src="https://github.com/user-attachments/assets/ce2d33b0-670f-4023-94c0-54b31356fe91" />
+
+<img width="1366" height="768" alt="Screenshot_2026-12-31_18-00-44" src="https://github.com/user-attachments/assets/90f74e9d-1a5f-4140-9ccc-aa9db64e9937" />
+
+<img width="1366" height="768" alt="Screenshot_2026-12-31_18-00-56" src="https://github.com/user-attachments/assets/a98da1fa-6ec8-493c-a905-0169968119de" />
+
+<img width="1366" height="768" alt="Screenshot_2026-12-31_18-01-06" src="https://github.com/user-attachments/assets/47fe6d21-944a-4587-9e3b-ad50f4537d7a" />
+
 ## Administration
 
 The NAS will support both:
