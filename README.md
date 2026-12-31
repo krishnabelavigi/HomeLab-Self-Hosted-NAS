@@ -27,17 +27,51 @@ Linux Mint Xfce was selected because the hardware is relatively old and has limi
 ### Creating a Bootable USB
 
 Used **Rufus 4.16.2445** on Windows to create a bootable Linux Mint installation USB.
+# Linux Mint Bootable USB Creation
+
+## Rufus Configuration
 
 | Setting | Configuration |
 |---|---|
 | Tool | Rufus |
-| Boot image | Linux Mint 27 Xfce 64-bit ISO |
+| Boot image | Linux Mint XFCE 64-bit ISO |
 | USB Drive | 8 GB |
-| Partition Scheme | GPT |
-| Target System | UEFI (non-CSM) |
-| File System | FAT32 |
+| Partition Scheme | **MBR** |
+| Target System | **BIOS or UEFI** |
+| File System | FAT32 (if available) |
 | Persistence | Disabled |
 | Writing Mode | ISO Image Mode |
+
+## Purpose
+
+Create a bootable Linux Mint XFCE USB drive using Rufus.
+
+## Steps
+
+1. Insert the 8 GB USB drive.
+2. Open Rufus.
+3. Select the USB drive.
+4. Select the Linux Mint XFCE 64-bit ISO.
+5. Configure the settings listed above.
+6. Click **START**.
+7. Select **ISO Image Mode** if prompted.
+8. Confirm the USB formatting warning.
+9. Wait until Rufus displays **READY**.
+
+## Important Notes
+
+- All existing data on the USB drive will be erased.
+- Persistence is disabled.
+- The USB is intended for booting Linux Mint in live mode.
+- Boot compatibility depends on the laptop's firmware. If necessary, select the UEFI USB entry in the boot menu.
+
+## Status
+
+- [ ] USB drive selected
+- [ ] ISO image selected
+- [ ] Rufus settings configured
+- [ ] Bootable USB created
+- [ ] USB boot tested
 
 ## Disk Partitioning
 
