@@ -83,7 +83,7 @@ The disk was divided into two main Linux partitions, along with an EFI boot part
 |---|---|---|---|---|
 | EFI System | `/boot/efi` | FAT32 | 512 MB | UEFI boot |
 | Root | `/` | ext4 | 30 GB | Operating system and applications |
-| NAS Storage | `/srv/nas` | ext4 | Remaining space | NAS data and shared files |
+| NAS Storage | `/srv/nas` | ext4 | 88.7 GB | NAS data and shared files |
 
 ### Directory Structure
 
