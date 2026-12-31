@@ -38,7 +38,7 @@ Used **Rufus 4.16.2445** on Windows to create a bootable Linux Mint installation
 | USB Drive | 8 GB |
 | Partition Scheme | **MBR** |
 | Target System | **BIOS or UEFI** |
-| File System | FAT32 (if available) |
+| File System | FAT32 (Default) |
 | Persistence | Disabled |
 | Writing Mode | ISO Image Mode |
 
