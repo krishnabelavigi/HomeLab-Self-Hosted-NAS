@@ -145,7 +145,7 @@ sudo groupadd nasusers
 Create a Linux group named `nasusers` to manage NAS access.
 
 ```bash
-sudo usermod -aG nasusers &lt;user&gt;
+sudo usermod -aG nasusers <user>
 ```
 Add the specified Linux user to the `nasusers` group.
 
