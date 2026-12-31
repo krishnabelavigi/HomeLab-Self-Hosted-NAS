@@ -54,16 +54,13 @@ The disk was divided into two main Linux partitions, along with an EFI boot part
 ### Directory Structure
 
 ```text
-/
-├── boot/
-│   └── efi/
-│
-└── srv/
-    └── nas/
-        ├── shared/
-        ├── documents/
-        ├── media/
-        └── backups/
+/srv/nas/
+├── public/
+├── private/
+├── media/
+├── backups/
+├── videos/
+└── projects/
 ```
 
 **Partitioning strategy:**
