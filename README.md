@@ -121,6 +121,28 @@ The disk was divided into two main Linux partitions, along with an EFI boot part
 - Linux username: `nasadmin`
 - Network access: Local network
 
+## NAS Configuration Steps 
+
+sudo apt update && sudo apt upgrade - # To update packages & upgrade all the packages
+sudo apt install samba - # Install samba
+
+sudo groupadd nasusers - # To create a the nas users group to add users to this group
+sudo usermod -aG nasusers <user> - # Adding user to the nasusers group 
+
+sudo mkdir -p /srv/nas/{public,private,media,backups,projects} - # Create a recursive directory structure at the path /srv/nas
+
+sudo chown -R root:nasusers /srv/nas - # Giving owner permission for root user & nasusers group
+sudo chmod -R 2775 /srv/nas - # Giving minimum permissions for the nas directory 
+
+sudo nano /etc/samba/smb.conf - # Configure samba 
+#Add [NAS] and [NAS-PUBLIC] to the bottom of the script
+#[NAS] and [NAS-PUBLIC] is available inside config folder of this repo
+
+sudo smbpasswd -a <user> - # To set samba password
+sudo smbpasswd -e <user> - # To enable samba 
+
+sudo systemctl restart smbd - # To restart the service after configuration
+
 ## Administration
 
 The NAS will support both:
