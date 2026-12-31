@@ -182,12 +182,12 @@ Refer to the configuration files available in the repository's `config` folder.
 ### 7. Configure Samba User Authentication
 
 ```bash
-sudo smbpasswd -a &lt;user&gt;
+sudo smbpasswd -a <user>
 ```
 Create a Samba password for the specified Linux user.
 
 ```bash
-sudo smbpasswd -e &lt;user&gt;
+sudo smbpasswd -e <user>
 ```
 Enable the specified Samba user account.
 
